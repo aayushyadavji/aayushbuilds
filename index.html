@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aayushbuilds — Aayush Yadav, Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08080d;
+    --surface:#111119;
+    --surface-2:#181822;
+    --line:#242430;
+    --text:#eeeef4;
+    --muted:#8b8b9c;
+    --violet:#7c5cff;
+    --teal:#00d9c0;
+    --amber:#ffb02e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--violet);color:#fff;}
+
+  a{color:inherit;text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 6%;
+    backdrop-filter:blur(10px);
+    background:rgba(8,8,13,0.6);
+    border-bottom:1px solid var(--line);
+  }
+  .logo{font-family:'JetBrains Mono',monospace;font-weight:800;font-size:1.05rem;letter-spacing:-0.02em;}
+  .logo span{color:var(--violet);}
+  .navlinks{display:flex;gap:32px;font-size:0.9rem;color:var(--muted);}
+  .navlinks a:hover{color:var(--text);}
+  .nav-cta{
+    border:1px solid var(--violet);color:var(--violet);
+    padding:8px 18px;border-radius:6px;font-size:0.85rem;font-family:'JetBrains Mono',monospace;
+    transition:.2s;
+  }
+  .nav-cta:hover{background:var(--violet);color:#fff;}
+  @media(max-width:800px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:140px 6% 80px;
+    position:relative;
+  }
+  .hero-grid{
+    max-width:1180px;width:100%;
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:40px;align-items:center;
+  }
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--teal);
+    border:1px solid rgba(0,217,192,0.3);background:rgba(0,217,192,0.06);
+    padding:6px 12px;border-radius:20px;margin-bottom:26px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+  .hero h1{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:800;
+    font-size:clamp(2.3rem,5.2vw,4rem);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{color:var(--violet);}
+  .terminal-line{
+    font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:1.05rem;
+    margin-bottom:28px;min-height:1.6em;
+  }
+  .terminal-line .caret{display:inline-block;width:9px;height:1.1em;background:var(--teal);margin-left:2px;vertical-align:text-bottom;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .hero p.desc{color:var(--muted);font-size:1.05rem;line-height:1.7;max-width:520px;margin-bottom:34px;}
+
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--violet);color:#fff;padding:14px 26px;border-radius:8px;
+    font-weight:600;font-size:0.95rem;transition:.2s;display:inline-flex;align-items:center;gap:8px;
+    box-shadow:none;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,92,255,0.35);}
+  .btn-primary:focus-visible{box-shadow:0 0 0 3px rgba(124,92,255,0.35);}
+  .btn-secondary{
+    border:1px solid var(--line);color:var(--text);padding:14px 26px;border-radius:8px;
+    font-weight:600;font-size:0.95rem;transition:.2s;
+  }
+  .btn-secondary:hover{border-color:var(--muted);}
+
+  /* 3D BUILD CUBE */
+  .stage{
+    height:420px;display:flex;align-items:center;justify-content:center;
+    perspective:1200px;
+  }
+  .cube-wrap{
+    width:180px;height:180px;position:relative;
+    transform-style:preserve-3d;
+    animation:spin 16s linear infinite;
+  }
+  .cube-wrap:hover{animation-play-state:paused;}
+  @keyframes spin{
+    from{transform:rotateX(-18deg) rotateY(0deg);}
+    to{transform:rotateX(-18deg) rotateY(360deg);}
+  }
+  .face{
+    position:absolute;width:180px;height:180px;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;
+    background:linear-gradient(145deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:0.95rem;
+    box-shadow:inset 0 0 40px rgba(124,92,255,0.05);
+  }
+  .face span{font-size:0.68rem;color:var(--muted);font-weight:400;}
+  .face.front{transform:translateZ(90px);color:var(--violet);}
+  .face.back{transform:rotateY(180deg) translateZ(90px);color:var(--teal);}
+  .face.right{transform:rotateY(90deg) translateZ(90px);color:var(--amber);}
+  .face.left{transform:rotateY(-90deg) translateZ(90px);color:var(--teal);}
+  .face.top{transform:rotateX(90deg) translateZ(90px);color:var(--violet);}
+  .face.bottom{transform:rotateX(-90deg) translateZ(90px);color:var(--amber);}
+
+  .stage-caption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);color:var(--muted);font-size:0.78rem;font-family:'JetBrains Mono',monospace;}
+
+  /* SECTION SHARED */
+  section{padding:100px 6%;max-width:1180px;margin:0 auto;}
+  .section-head{margin-bottom:56px;}
+  .section-tag{font-family:'JetBrains Mono',monospace;color:var(--violet);font-size:0.85rem;margin-bottom:12px;}
+  .section-head h2{font-family:'JetBrains Mono',monospace;font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;letter-spacing:-0.01em;}
+  .section-head p{color:var(--muted);margin-top:14px;max-width:560px;line-height:1.7;}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media(max-width:900px){.services-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:32px 26px;
+    transition:.25s;position:relative;overflow:hidden;
+  }
+  .service-card:hover{border-color:var(--violet);transform:translateY(-4px);}
+  .service-card .num{font-family:'JetBrains Mono',monospace;color:var(--muted);font-size:0.8rem;}
+  .service-card h3{font-size:1.15rem;margin:14px 0 10px;font-weight:700;}
+  .service-card p{color:var(--muted);font-size:0.92rem;line-height:1.65;}
+  .service-card .tag{
+    display:inline-block;margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;
+    color:var(--teal);border:1px solid rgba(0,217,192,0.3);padding:4px 10px;border-radius:6px;
+  }
+
+  /* PROCESS */
+  .process-row{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line);}
+  .process-item{flex:1;min-width:200px;padding:26px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .process-item:last-child{border-right:none;}
+  .process-item .step{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:0.78rem;margin-bottom:10px;}
+  .process-item h4{font-size:1rem;margin-bottom:8px;}
+  .process-item p{color:var(--muted);font-size:0.86rem;line-height:1.6;}
+
+  /* BOOKING */
+  .book-wrap{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;
+  }
+  @media(max-width:900px){.book-wrap{grid-template-columns:1fr;padding:30px;}}
+  .book-info h3{font-family:'JetBrains Mono',monospace;font-size:1.4rem;margin-bottom:16px;}
+  .book-info p{color:var(--muted);line-height:1.7;margin-bottom:24px;}
+  .book-contact{display:flex;flex-direction:column;gap:12px;}
+  .book-contact a{display:flex;align-items:center;gap:10px;color:var(--text);font-size:0.92rem;padding:10px 14px;border:1px solid var(--line);border-radius:8px;transition:.2s;}
+  .book-contact a:hover{border-color:var(--teal);}
+
+  form{display:flex;flex-direction:column;gap:16px;}
+  .field label{display:block;font-size:0.82rem;color:var(--muted);margin-bottom:6px;font-family:'JetBrains Mono',monospace;}
+  .field input,.field select,.field textarea{
+    width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--text);
+    padding:12px 14px;border-radius:8px;font-size:0.92rem;font-family:'Inter',sans-serif;
+    transition:.2s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--violet);}
+  .field textarea{resize:vertical;min-height:90px;}
+  .method-toggle{display:flex;gap:10px;}
+  .method-option{
+    flex:1;display:flex;align-items:center;gap:8px;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:8px;
+    padding:11px 14px;font-size:0.9rem;cursor:pointer;transition:.2s;
+    font-family:'Inter',sans-serif;color:var(--muted);
+  }
+  .method-option:has(input:checked){border-color:var(--violet);color:var(--text);}
+  .method-option input{accent-color:var(--violet);width:auto;}
+  .submit-btn{
+    background:var(--violet);color:#fff;border:none;padding:14px;border-radius:8px;
+    font-weight:600;font-size:0.95rem;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .submit-btn:hover{background:#6a4ce8;}
+  .form-note{font-size:0.78rem;color:var(--muted);text-align:center;}
+
+  footer{padding:40px 6%;text-align:center;border-top:1px solid var(--line);color:var(--muted);font-size:0.85rem;}
+  footer .logo{justify-content:center;margin-bottom:8px;display:flex;}
+
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+  @media (prefers-reduced-motion: reduce){
+    .cube-wrap{animation:none;}
+    .eyebrow .dot{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">aayush<span>builds</span></div>
+  <div class="navlinks">
+    <a href="#services">What I Build</a>
+    <a href="#process">Process</a>
+    <a href="#book">Book a Project</a>
+  </div>
+  <a href="#book" class="nav-cta">Book a call →</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>AVAILABLE FOR NEW PROJECTS</div>
+      <h1>Aayush Yadav<br><span class="accent">builds</span> websites &amp; apps<br>that ship.</h1>
+      <div class="terminal-line mono">$ <span id="typed"></span><span class="caret"></span></div>
+      <p class="desc">Full-stack developer designing and building fast, functional websites and mobile/web apps — from first line of code to the deployed link. Tell me what you're building, and I'll book time to talk it through.</p>
+      <div class="hero-ctas">
+        <a href="#book" class="btn-primary">Book a project →</a>
+        <a href="#services" class="btn-secondary">See what I build</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cube-wrap">
+        <div class="face front">HTML<span>markup</span></div>
+        <div class="face back">REACT<span>frontend</span></div>
+        <div class="face right">NODE<span>backend</span></div>
+        <div class="face left">API<span>integration</span></div>
+        <div class="face top">CSS<span>design</span></div>
+        <div class="face bottom">GIT<span>ship it</span></div>
+      </div>
+      <div class="stage-caption">// hover to pause</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-head">
+    <div class="section-tag">// 01 what i build</div>
+    <h2>Pick what you need built</h2>
+    <p>Every project starts as a conversation, not a template. Here's the core of what I take on.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="num">01</div>
+      <h3>Websites</h3>
+      <p>Portfolio sites, business landing pages, and multi-page websites — built responsive, fast-loading, and easy for you to update.</p>
+      <span class="tag">HTML · CSS · JS</span>
+    </div>
+    <div class="service-card">
+      <div class="num">02</div>
+      <h3>Web Apps</h3>
+      <p>Dashboards, booking systems, admin panels — anything with logic, a database, and real user accounts behind it.</p>
+      <span class="tag">React · Node</span>
+    </div>
+    <div class="service-card">
+      <div class="num">03</div>
+      <h3>Mobile Apps</h3>
+      <p>Cross-platform apps for Android/iOS, from a working prototype to a store-ready build.</p>
+      <span class="tag">React Native</span>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-head">
+    <div class="section-tag">// 02 how it runs</div>
+    <h2>From message to live link</h2>
+  </div>
+  <div class="process-row">
+    <div class="process-item"><div class="step">STEP 1</div><h4>You book a slot</h4><p>Fill the form below with what you need.</p></div>
+    <div class="process-item"><div class="step">STEP 2</div><h4>I confirm on WhatsApp</h4><p>We lock scope, timeline, and price.</p></div>
+    <div class="process-item"><div class="step">STEP 3</div><h4>I build</h4><p>Regular updates as the project takes shape.</p></div>
+    <div class="process-item"><div class="step">STEP 4</div><h4>You get the link</h4><p>Live, tested, and handed over to you.</p></div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="section-head">
+    <div class="section-tag">// 03 get started</div>
+    <h2>Book a project</h2>
+    <p>Send your details — it opens a WhatsApp message straight to me with everything filled in. I usually reply within a day.</p>
+  </div>
+  <div class="book-wrap">
+    <div class="book-info">
+      <h3>Talk to me directly</h3>
+      <p>Prefer to skip the form? Reach out on either of these and I'll get back to you.</p>
+      <div class="book-contact">
+        <a href="https://wa.me/919244008683" target="_blank" rel="noopener" id="waLink">💬 WhatsApp — +91 92440 08683</a>
+        <a href="mailto:aayushyadavji18@gmail.com">✉️ aayushyadavji18@gmail.com</a>
+      </div>
+    </div>
+    <form id="bookingForm">
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" required placeholder="Full name">
+      </div>
+      <div class="field">
+        <label for="contact">Your WhatsApp number or email</label>
+        <input type="text" id="contact" required placeholder="So I can reach you back">
+      </div>
+      <div class="field">
+        <label for="type">Project type</label>
+        <select id="type">
+          <option>Website</option>
+          <option>Web App</option>
+          <option>Mobile App</option>
+          <option>Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="details">Project details</label>
+        <textarea id="details" required placeholder="What are you looking to build?"></textarea>
+      </div>
+      <div class="field">
+        <label>Send this booking via</label>
+        <div class="method-toggle">
+          <label class="method-option"><input type="radio" name="method" value="whatsapp" checked> WhatsApp</label>
+          <label class="method-option"><input type="radio" name="method" value="email"> Email</label>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Send booking on WhatsApp →</button>
+      <div class="form-note" id="formNote">This opens WhatsApp with your details pre-filled — you just hit send.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">aayush<span>builds</span></div>
+  <div>© 2026 Aayush Yadav. Built and shipped by aayushbuilds.</div>
+</footer>
+
+<script>
+  // Terminal typing effect
+  const phrases = ["whoami → full-stack developer", "npx aayushbuilds --new-project", "status: accepting bookings"];
+  const typedEl = document.getElementById('typed');
+  let pIndex = 0, cIndex = 0, deleting = false;
+  function tick(){
+    const current = phrases[pIndex];
+    if(!deleting){
+      cIndex++;
+      typedEl.textContent = current.slice(0,cIndex);
+      if(cIndex === current.length){ deleting = true; setTimeout(tick, 1400); return; }
+    } else {
+      cIndex--;
+      typedEl.textContent = current.slice(0,cIndex);
+      if(cIndex === 0){ deleting = false; pIndex = (pIndex+1) % phrases.length; }
+    }
+    setTimeout(tick, deleting ? 35 : 65);
+  }
+  tick();
+
+  // Booking form -> WhatsApp or Email
+  const form = document.getElementById('bookingForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formNote = document.getElementById('formNote');
+  const methodRadios = document.querySelectorAll('input[name="method"]');
+
+  function updateButtonLabel(){
+    const method = document.querySelector('input[name="method"]:checked').value;
+    if(method === 'email'){
+      submitBtn.textContent = 'Send booking by email →';
+      formNote.textContent = 'This opens your email app with the details pre-filled — you just hit send.';
+    } else {
+      submitBtn.textContent = 'Send booking on WhatsApp →';
+      formNote.textContent = 'This opens WhatsApp with your details pre-filled — you just hit send.';
+    }
+  }
+  methodRadios.forEach(r => r.addEventListener('change', updateButtonLabel));
+  updateButtonLabel();
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const contact = document.getElementById('contact').value.trim();
+    const type = document.getElementById('type').value;
+    const details = document.getElementById('details').value.trim();
+    const method = document.querySelector('input[name="method"]:checked').value;
+
+    const message =
+`New project booking from aayushbuilds.com
+
+Name: ${name}
+Contact: ${contact}
+Project type: ${type}
+Details: ${details}`;
+
+    const waNumber = "919244008683";
+    const emailAddress = "aayushyadavji18@gmail.com";
+
+    if(method === 'email'){
+      const subject = `Project booking — ${name} (${type})`;
+      const mailUrl = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
+      window.location.href = mailUrl;
+    } else {
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    }
+  });
+</script>
+
+</body>
+</html>
